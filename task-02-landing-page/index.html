@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Orthopaedic Consultation — OrthoNow</title>
+  <meta name="description" content="Get expert orthopaedic care for knee and back pain. Book a consultation at OrthoNow clinics in Bengaluru. 9 clinics, 50+ specialists.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* top bar */
+    .urgency-bar {
+      background: #0d5c63;
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* hero */
+    .hero {
+      padding: 32px 0 24px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 1.625rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #0d1b2a;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: #0d5c63;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #4a5568;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* form area */
+    .form-section {
+      padding: 0 0 28px;
+    }
+
+    .form-card {
+      background: #f7fafa;
+      border: 2px solid #0d5c63;
+      border-radius: 12px;
+      padding: 24px 20px;
+    }
+
+    .form-card h2 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0d1b2a;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1.5px solid #cbd5e0;
+      border-radius: 8px;
+      background: #fff;
+      color: #1a1a2e;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: #0d5c63;
+      box-shadow: 0 0 0 3px rgba(13, 92, 99, 0.12);
+    }
+
+    .field input::placeholder { color: #a0aec0; }
+
+    /* validation errors */
+    .field .err {
+      color: #c53030;
+      font-size: 0.75rem;
+      margin-top: 4px;
+      display: none;
+    }
+    .field.invalid input { border-color: #c53030; }
+    .field.invalid .err { display: block; }
+
+    /* cta */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #fff;
+      background: #0d5c63;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 6px;
+      -webkit-appearance: none;
+      letter-spacing: 0.01em;
+    }
+    .cta-btn:hover { background: #094b52; }
+    .cta-btn:active { background: #073d42; transform: scale(0.99); }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.6875rem;
+      color: #718096;
+      margin-top: 12px;
+    }
+
+    /* thank you (hidden by default, shown on submit) */
+    .thankyou {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .thankyou .check-icon {
+      width: 56px;
+      height: 56px;
+      background: #e8f5e9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .thankyou .check-icon svg { width: 28px; height: 28px; }
+
+    .thankyou h2 {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: #0d1b2a;
+      margin-bottom: 8px;
+    }
+
+    .thankyou p {
+      font-size: 0.9375rem;
+      color: #4a5568;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* trust stats row */
+    .trust {
+      padding: 24px 0;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0d5c63;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #718096;
+      margin-top: 2px;
+    }
+
+    /* doctor cards & testimonial */
+    .credibility {
+      padding: 24px 0 28px;
+    }
+
+    .section-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a0aec0;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .doc-card {
+      background: #f7fafa;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .doc-card strong {
+      font-size: 0.9375rem;
+      color: #0d1b2a;
+      display: block;
+    }
+
+    .doc-card span {
+      font-size: 0.8125rem;
+      color: #4a5568;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .testimonial {
+      background: #fffbeb;
+      border-left: 3px solid #d69e2e;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 18px;
+      margin-top: 16px;
+    }
+
+    .testimonial blockquote {
+      font-size: 0.875rem;
+      color: #2d3748;
+      font-style: italic;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .testimonial cite {
+      font-size: 0.75rem;
+      color: #718096;
+      margin-top: 8px;
+      font-style: normal;
+      display: block;
+    }
+
+    footer {
+      padding: 20px 0;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 0.6875rem;
+      color: #a0aec0;
+    }
+
+    /* bump things up on wider screens */
+    @media (min-width: 640px) {
+      .hero { padding: 48px 0 32px; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1.0625rem; }
+      .form-card { padding: 28px; }
+      .stat-num { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="urgency-bar">
+    Limited slots available this week — Book your consultation now
+  </div>
+
+  <div class="container">
+
+    <section class="hero">
+      <span class="hero-badge">Bengaluru's Orthopaedic Specialists</span>
+      <h1>
+        Knee or back pain slowing you down?<br>
+        <em>Get an expert opinion today.</em>
+      </h1>
+      <p>
+        Book a consultation with OrthoNow's senior orthopaedic specialists.
+        9 clinics across Bengaluru — same-week appointments available.
+      </p>
+    </section>
+
+    <!-- form + thank-you state -->
+    <section class="form-section">
+      <div class="form-card" id="formCard">
+        <h2>Book Your Free Consultation</h2>
+        <form id="consultForm" novalidate>
+          <div class="field" id="nameField">
+            <label for="patientName">Your Name</label>
+            <input type="text" id="patientName" name="name" placeholder="e.g. Priya Sharma" autocomplete="name" required>
+            <span class="err">Please enter your name</span>
+          </div>
+          <div class="field" id="phoneField">
+            <label for="patientPhone">Phone Number</label>
+            <input type="tel" id="patientPhone" name="phone" placeholder="e.g. 98765 43210" autocomplete="tel" inputmode="numeric" required>
+            <span class="err">Please enter a valid 10-digit phone number</span>
+          </div>
+          <button type="submit" class="cta-btn">Book My Consultation →</button>
+        </form>
+        <p class="form-note">No spam. Our team calls once to confirm your slot.</p>
+      </div>
+
+      <div class="thankyou" id="thankYou">
+        <div class="check-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <h2>You're booked!</h2>
+        <p>Thank you. Our team will call you within 2 hours to confirm your consultation slot.</p>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="stats-row">
+        <div>
+          <div class="stat-num">9</div>
+          <div class="stat-label">Clinics in Bengaluru</div>
+        </div>
+        <div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Orthopaedic Specialists</div>
+        </div>
+        <div>
+          <div class="stat-num">4.8★</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="credibility">
+      <p class="section-label">Why patients choose OrthoNow</p>
+
+      <div class="doc-card">
+        <strong>Dr. Arvind Menon</strong>
+        <span>MS Ortho, AIIMS Delhi · 18 years experience · Joint Replacement Specialist</span>
+      </div>
+      <div class="doc-card">
+        <strong>Dr. Kavitha Rao</strong>
+        <span>DNB Ortho · Sports Medicine Fellow (UK) · Spine & Back Pain Specialist</span>
+      </div>
+
+      <div class="testimonial">
+        <blockquote>
+          "I'd been ignoring my knee pain for 2 years. One visit to OrthoNow and I had a clear
+          diagnosis and treatment plan. Back to my morning runs in 6 weeks."
+        </blockquote>
+        <cite>— Rahul M., 34, Software Engineer, Whitefield</cite>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 OrthoNow Clinics · Bengaluru, Hyderabad, Chennai</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      window.dataLayer = window.dataLayer || [];
+
+      var form = document.getElementById('consultForm');
+      var formCard = document.getElementById('formCard');
+      var thankYou = document.getElementById('thankYou');
+      var nameInput = document.getElementById('patientName');
+      var phoneInput = document.getElementById('patientPhone');
+      var nameField = document.getElementById('nameField');
+      var phoneField = document.getElementById('phoneField');
+
+      // strips +91, leading 0, spaces/dashes — returns clean 10-digit number or null
+      function cleanPhone(raw) {
+        var s = raw.replace(/[\s\-()]/g, '');
+        if (s.indexOf('+91') === 0) s = s.substring(3);
+        if (s.indexOf('91') === 0 && s.length === 12) s = s.substring(2);
+        if (s.indexOf('0') === 0 && s.length === 11) s = s.substring(1);
+        return /^[6-9]\d{9}$/.test(s) ? s : null;
+      }
+
+      function validate() {
+        var name = nameInput.value.trim();
+        var phone = cleanPhone(phoneInput.value);
+        var ok = true;
+
+        if (!name || name.length < 2) {
+          nameField.classList.add('invalid');
+          ok = false;
+        } else {
+          nameField.classList.remove('invalid');
+        }
+
+        if (!phone) {
+          phoneField.classList.add('invalid');
+          ok = false;
+        } else {
+          phoneField.classList.remove('invalid');
+        }
+
+        return { ok: ok, name: name, phone: phone };
+      }
+
+      // clear errors as user types
+      nameInput.addEventListener('input', function () { nameField.classList.remove('invalid'); });
+      phoneInput.addEventListener('input', function () { phoneField.classList.remove('invalid'); });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var data = validate();
+        if (!data.ok) return;
+
+        // GTM dataLayer push — fires on submit, not on page load
+        window.dataLayer.push({
+          'event': 'consultation_form_submitted',
+          'form_id': 'ortho_consultation_lp',
+          'patient_name': data.name,
+          'patient_phone': data.phone,
+          'page_location': window.location.href,
+          'submission_timestamp': new Date().toISOString()
+        });
+
+        // log so we can verify in devtools
+        console.log('dataLayer push:', window.dataLayer[window.dataLayer.length - 1]);
+
+        // swap to thank-you without reloading
+        formCard.style.display = 'none';
+        thankYou.style.display = 'block';
+        thankYou.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    })();
+  </script>
+</body>
+</html>
