@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Orthopaedic Consultation — OrthoNow</title>
+  <meta name="description" content="Get expert orthopaedic care for knee and back pain. Book a consultation at OrthoNow clinics in Bengaluru. 9 clinics, 50+ specialists.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* === Reset === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* === Layout === */
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .container-narrow { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    /* === Top nav bar === */
+    .top-nav {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0d5c63;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: #1a1a2e; }
+    .nav-phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #0d5c63;
+    }
+    .nav-phone svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* === Urgency bar === */
+    .urgency-bar {
+      background: linear-gradient(135deg, #0d5c63, #0a7c85);
+      color: #fff;
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .urgency-bar .pulse {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    /* === Hero section — full width with split layout === */
+    .hero-section {
+      background: linear-gradient(170deg, #f0fafb 0%, #ffffff 100%);
+      padding: 48px 0 40px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-content { text-align: center; }
+    .hero-badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero-content h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0d1b2a;
+      margin-bottom: 16px;
+    }
+    .hero-content h1 em { font-style: normal; color: #0d5c63; }
+    .hero-content p {
+      font-size: 1.0625rem;
+      color: #4a5568;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .hero-bullets {
+      list-style: none;
+      margin-bottom: 28px;
+      text-align: left;
+      display: inline-block;
+    }
+    .hero-bullets li {
+      font-size: 0.9375rem;
+      color: #2d3748;
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-bullets li svg {
+      width: 20px; height: 20px; flex-shrink: 0; color: #0d5c63;
+    }
+
+    /* === Form card === */
+    .form-card {
+      background: #fff;
+      border: 2px solid #0d5c63;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 30px rgba(13, 92, 99, 0.10);
+    }
+    .form-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+      color: #0d1b2a;
+    }
+    .form-card .form-sub {
+      text-align: center;
+      font-size: 0.8125rem;
+      color: #718096;
+      margin-bottom: 22px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1.5px solid #cbd5e0;
+      border-radius: 10px;
+      background: #f7f9fa;
+      color: #1a1a2e;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #0d5c63;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(13, 92, 99, 0.12);
+    }
+    .field input::placeholder { color: #a0aec0; }
+    .field .err { color: #c53030; font-size: 0.75rem; margin-top: 4px; display: none; }
+    .field.invalid input { border-color: #c53030; }
+    .field.invalid .err { display: block; }
+
+    /* === CTA button === */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, #0d5c63, #0a7c85);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      margin-top: 8px;
+      -webkit-appearance: none;
+      letter-spacing: 0.01em;
+    }
+    .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(13, 92, 99, 0.3); }
+    .cta-btn:active { transform: scale(0.99); }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #718096;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .form-note svg { width: 14px; height: 14px; color: #a0aec0; }
+
+    /* === Thank you state === */
+    .thankyou {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .thankyou .check-icon {
+      width: 64px; height: 64px;
+      background: #e8f5e9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .thankyou .check-icon svg { width: 32px; height: 32px; }
+    .thankyou h2 { font-size: 1.5rem; font-weight: 700; color: #0d1b2a; margin-bottom: 10px; }
+    .thankyou p { font-size: 1rem; color: #4a5568; max-width: 400px; margin: 0 auto; }
+
+    /* === Stats bar — full width === */
+    .stats-bar {
+      background: #0d5c63;
+      padding: 36px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+    .stat-item {}
+    .stat-num { font-size: 2rem; font-weight: 800; color: #fff; line-height: 1.2; }
+    .stat-label { font-size: 0.8125rem; color: rgba(255,255,255,0.75); margin-top: 4px; }
+
+    /* === How it works === */
+    .how-it-works {
+      padding: 56px 0;
+      background: #fff;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      color: #0d1b2a;
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      font-size: 0.9375rem;
+      color: #718096;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .step-card {
+      text-align: center;
+      padding: 28px 20px;
+      background: #f7fafb;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      background: #0d5c63;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 50%;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { font-size: 1rem; font-weight: 700; color: #0d1b2a; margin-bottom: 6px; }
+    .step-card p { font-size: 0.875rem; color: #4a5568; line-height: 1.5; }
+
+    /* === Doctor cards section === */
+    .doctors-section {
+      padding: 56px 0;
+      background: #f7fafb;
+    }
+    .docs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .doc-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .doc-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d5c63, #0a7c85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+    .doc-info {}
+    .doc-info strong { font-size: 1rem; color: #0d1b2a; display: block; margin-bottom: 2px; }
+    .doc-info .doc-spec { font-size: 0.8125rem; color: #4a5568; line-height: 1.5; }
+    .doc-info .doc-exp {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: #0d5c63;
+      background: #e8f5f6;
+      padding: 3px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* === Testimonials === */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .testimonial {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      border: 1px solid #e2e8f0;
+      position: relative;
+    }
+    .testimonial .stars {
+      color: #f59e0b;
+      font-size: 0.875rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    .testimonial blockquote {
+      font-size: 0.9375rem;
+      color: #2d3748;
+      line-height: 1.6;
+      margin: 0 0 12px;
+    }
+    .testimonial cite {
+      font-size: 0.8125rem;
+      color: #718096;
+      font-style: normal;
+      display: block;
+      font-weight: 500;
+    }
+
+    /* === Clinic locations === */
+    .clinics-section {
+      padding: 56px 0;
+      background: #fff;
+    }
+    .clinics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .clinic-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #f7fafb;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #2d3748;
+    }
+    .clinic-tag svg { width: 18px; height: 18px; color: #0d5c63; flex-shrink: 0; }
+
+    /* === Bottom CTA === */
+    .bottom-cta {
+      background: linear-gradient(170deg, #0d5c63, #094b52);
+      padding: 56px 0;
+      text-align: center;
+    }
+    .bottom-cta h2 { font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .bottom-cta p { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 28px; }
+    .bottom-cta .cta-btn {
+      display: inline-block;
+      width: auto;
+      padding: 16px 48px;
+      font-size: 1.0625rem;
+      background: #fff;
+      color: #0d5c63;
+    }
+    .bottom-cta .cta-btn:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+
+    /* === Footer === */
+    footer {
+      background: #0d1b2a;
+      padding: 32px 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .footer-logo { font-size: 1.25rem; font-weight: 800; color: #fff; }
+    .footer-logo span { color: #4ade80; }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a { font-size: 0.8125rem; color: rgba(255,255,255,0.6); }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+
+    /* === Desktop styles === */
+    @media (min-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr 420px; gap: 48px; }
+      .hero-content { text-align: left; }
+      .hero-content h1 { font-size: 2.625rem; }
+      .hero-bullets { display: block; }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+      .docs-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { flex-direction: row; justify-content: space-between; }
+      .footer-copy { margin-left: auto; }
+    }
+    @media (min-width: 1024px) {
+      .hero-section { padding: 64px 0 56px; }
+      .hero-content h1 { font-size: 3rem; }
+      .stats-grid { gap: 0; }
+      .clinics-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* === Mobile tweaks === */
+    @media (max-width: 767px) {
+      .hero-section { padding: 32px 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .stat-num { font-size: 1.5rem; }
+      .nav-phone .phone-text { display: none; }
+      .section-title { font-size: 1.25rem; }
+      .bottom-cta h2 { font-size: 1.375rem; }
+      .bottom-cta .cta-btn { width: 100%; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top navigation -->
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <div class="logo">Ortho<span>Now</span></div>
+      <a href="tel:+918001234567" class="nav-phone">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span class="phone-text">800-123-4567</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Urgency bar -->
+  <div class="urgency-bar">
+    <span class="pulse"></span>
+    Limited slots available this week — Book your consultation now
+  </div>
+
+  <!-- Hero with form -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left: copy -->
+        <div class="hero-content">
+          <span class="hero-badge">Bengaluru's Trusted Orthopaedic Clinics</span>
+          <h1>Knee or back pain slowing you down? <em>Get an expert opinion today.</em></h1>
+          <p>Book a consultation with OrthoNow's senior orthopaedic specialists. Same-week appointments at a clinic near you.</p>
+          <ul class="hero-bullets">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              9 clinics across Bengaluru, Hyderabad &amp; Chennai
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              50+ senior orthopaedic specialists on panel
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              4.8★ average Google rating across locations
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Same-week appointments — no long waitlists
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: form -->
+        <div>
+          <div class="form-card" id="formCard">
+            <h2>Book Your Free Consultation</h2>
+            <p class="form-sub">Takes 30 seconds. Our team confirms your slot by phone.</p>
+            <form id="consultForm" novalidate>
+              <div class="field" id="nameField">
+                <label for="patientName">Your Name</label>
+                <input type="text" id="patientName" name="name" placeholder="e.g. Priya Sharma" autocomplete="name" required>
+                <span class="err">Please enter your name</span>
+              </div>
+              <div class="field" id="phoneField">
+                <label for="patientPhone">Phone Number</label>
+                <input type="tel" id="patientPhone" name="phone" placeholder="e.g. 98765 43210" autocomplete="tel" inputmode="numeric" required>
+                <span class="err">Please enter a valid 10-digit phone number</span>
+              </div>
+              <button type="submit" class="cta-btn">Book My Consultation →</button>
+            </form>
+            <p class="form-note">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              No spam. We call once to confirm your slot.
+            </p>
+          </div>
+
+          <div class="thankyou" id="thankYou">
+            <div class="check-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <h2>You're booked!</h2>
+            <p>Thank you. Our team will call you within 2 hours to confirm your consultation slot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats bar -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">1,20,000+</div>
+          <div class="stat-label">Patients treated</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">9</div>
+          <div class="stat-label">Clinic locations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Specialist doctors</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4.8★</div>
+          <div class="stat-label">Google rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">From booking to treatment — in 3 simple steps</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Book Online</h3>
+          <p>Fill the 2-field form above. It takes 30 seconds. No login or email needed.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Get a Call Back</h3>
+          <p>Our patient coordinator calls you within 2 hours to confirm your slot and clinic.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>See Your Doctor</h3>
+          <p>Walk into your nearest OrthoNow clinic. Your specialist reviews your history and starts a treatment plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors & testimonials -->
+  <section class="doctors-section">
+    <div class="container">
+      <h2 class="section-title">Meet Our Specialists</h2>
+      <p class="section-subtitle">Experienced orthopaedic surgeons from India's top medical institutions</p>
+
+      <div class="docs-grid">
+        <div class="doc-card">
+          <div class="doc-avatar">AM</div>
+          <div class="doc-info">
+            <strong>Dr. Arvind Menon</strong>
+            <span class="doc-spec">MS Ortho, AIIMS Delhi · Joint Replacement &amp; Knee Surgery Specialist</span>
+            <span class="doc-exp">18 years experience</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-avatar">KR</div>
+          <div class="doc-info">
+            <strong>Dr. Kavitha Rao</strong>
+            <span class="doc-spec">DNB Ortho · Sports Medicine Fellow (UK) · Spine &amp; Back Pain Specialist</span>
+            <span class="doc-exp">14 years experience</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-avatar">SP</div>
+          <div class="doc-info">
+            <strong>Dr. Sunil Patil</strong>
+            <span class="doc-spec">MS Ortho, KMC Manipal · Shoulder &amp; Sports Injury Specialist</span>
+            <span class="doc-exp">12 years experience</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-avatar">RD</div>
+          <div class="doc-info">
+            <strong>Dr. Rekha Desai</strong>
+            <span class="doc-spec">DNB Ortho, CMC Vellore · Paediatric Orthopaedics &amp; Trauma</span>
+            <span class="doc-exp">16 years experience</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <h2 class="section-title" style="margin-top:20px;">What Our Patients Say</h2>
+      <p class="section-subtitle">Real reviews from verified OrthoNow patients</p>
+
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>"I'd been ignoring my knee pain for 2 years. One visit to OrthoNow and I had a clear diagnosis and treatment plan. Back to my morning runs in 6 weeks."</blockquote>
+          <cite>Rahul M., 34, Software Engineer, Whitefield</cite>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>"My mother needed a hip replacement. Dr. Menon and the team at Koramangala made the whole process stress-free. She's walking independently now."</blockquote>
+          <cite>Ananya S., 41, Marketing Manager, Indiranagar</cite>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Severe back pain for 8 months — my GP couldn't figure it out. Dr. Rao diagnosed a disc bulge in the first visit. Physiotherapy plan worked perfectly."</blockquote>
+          <cite>Vikram T., 38, Chartered Accountant, HSR Layout</cite>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Got an appointment within 3 days of booking. The clinic was clean, professional, and the doctor spent a full 20 minutes with me. Rare in Bengaluru."</blockquote>
+          <cite>Deepa K., 29, UX Designer, Koramangala</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinic locations -->
+  <section class="clinics-section">
+    <div class="container">
+      <h2 class="section-title">Find a Clinic Near You</h2>
+      <p class="section-subtitle">9 convenient locations across 3 cities</p>
+      <div class="clinics-grid">
+        <div class="clinic-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Koramangala, Bengaluru
+        </div>
+        <div class="clinic-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Indiranagar, Bengaluru
+        </div>
+        <div class="clinic-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Whitefield, Bengaluru
+        </div>
+        <div class="clinic-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          HSR Layout, Bengaluru
+        </div>
+        <div class="clinic-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Jayanagar, Bengaluru
+        </div>
+        <div class="clinic-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Rajajinagar, Bengaluru
+        </div>
+        <div class="clinic-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Jubilee Hills, Hyderabad
+        </div>
+        <div class="clinic-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Banjara Hills, Hyderabad
+        </div>
+        <div class="clinic-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          T. Nagar, Chennai
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="bottom-cta">
+    <div class="container">
+      <h2>Don't let pain hold you back</h2>
+      <p>Book a consultation today and take the first step toward recovery.</p>
+      <a href="#formCard" class="cta-btn" onclick="document.getElementById('formCard').scrollIntoView({behavior:'smooth'});return false;">Book My Consultation →</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Ortho<span>Now</span></div>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Our Doctors</a>
+          <a href="#">Locations</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <p class="footer-copy">© 2026 OrthoNow Clinics Pvt. Ltd. · Bengaluru, Hyderabad, Chennai</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Initialize dataLayer for GTM */
+      window.dataLayer = window.dataLayer || [];
+
+      var form = document.getElementById('consultForm');
+      var formCard = document.getElementById('formCard');
+      var thankYou = document.getElementById('thankYou');
+      var nameInput = document.getElementById('patientName');
+      var phoneInput = document.getElementById('patientPhone');
+      var nameField = document.getElementById('nameField');
+      var phoneField = document.getElementById('phoneField');
+
+      /* Strips +91, leading 0, spaces/dashes — returns clean 10-digit number or null */
+      function cleanPhone(raw) {
+        var s = raw.replace(/[\s\-()]/g, '');
+        if (s.indexOf('+91') === 0) s = s.substring(3);
+        if (s.indexOf('91') === 0 && s.length === 12) s = s.substring(2);
+        if (s.indexOf('0') === 0 && s.length === 11) s = s.substring(1);
+        return /^[6-9]\d{9}$/.test(s) ? s : null;
+      }
+
+      function validate() {
+        var name = nameInput.value.trim();
+        var phone = cleanPhone(phoneInput.value);
+        var ok = true;
+
+        if (!name || name.length < 2) {
+          nameField.classList.add('invalid');
+          ok = false;
+        } else {
+          nameField.classList.remove('invalid');
+        }
+
+        if (!phone) {
+          phoneField.classList.add('invalid');
+          ok = false;
+        } else {
+          phoneField.classList.remove('invalid');
+        }
+
+        return { ok: ok, name: name, phone: phone };
+      }
+
+      /* Clear validation errors as user types */
+      nameInput.addEventListener('input', function () { nameField.classList.remove('invalid'); });
+      phoneInput.addEventListener('input', function () { phoneField.classList.remove('invalid'); });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var data = validate();
+        if (!data.ok) return;
+
+        /* GTM dataLayer push — fires on submit, not on page load */
+        window.dataLayer.push({
+          'event': 'consultation_form_submitted',
+          'form_id': 'ortho_consultation_lp',
+          'patient_name': data.name,
+          'patient_phone': data.phone,
+          'page_location': window.location.href,
+          'submission_timestamp': new Date().toISOString()
+        });
+
+        /* Log for verification in browser devtools */
+        console.log('dataLayer push:', window.dataLayer[window.dataLayer.length - 1]);
+
+        /* Swap to thank-you state without reloading */
+        formCard.style.display = 'none';
+        thankYou.style.display = 'block';
+        thankYou.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    })();
+  </script>
+</body>
+</html>
